@@ -16,3 +16,25 @@
       /nfs/home/software/packages/bedtoolsv2.28.0-33/bin/bedtools /nfs/home/software/packages/bedtoolsv2.28.0-33/bin/
       /nfs/home/databases/GATK/small_exac_common_3.hg38.vcf.gz /nfs/home/databases/GATK/small_exac_common_3.hg38.vcf.gz
       /home/user/UMPSING_BRC1/analysis_BRC1_250x/QC/rawdata/ /data/UMPSING_BRC1/analysis_BRC1_250x/QC/rawdata/
+
+   %post
+      apt-get update && apt-get install -y tabix perl zip default-jre tree
+      mkdir -p /data/UMPSING_BRC1/analysis_BRC1_250x/QC/rawdata
+      chmod -R 777 /data/UMPSING_BRC1/
+  
+   %test
+      grep -q NAME=\"Ubuntu\" /etc/os-release
+      if [ $? -eq 0 ]; then
+          echo "Container base is Ubuntu as expected."
+      else
+          echo "Container base is not Ubuntu."
+      fi
+  
+   %runscript
+      exec "$@"
+  
+   %labels
+      Version v0.0.1
+ 
+   %help
+      
