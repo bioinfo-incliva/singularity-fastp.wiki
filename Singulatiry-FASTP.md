@@ -2,9 +2,9 @@
 
     Bootstrap: docker
     From: ubuntu:18.04
-    %setup
+    **%setup**
     
-    %files
+   ** %files**
       /nfs/home/software/packages/fastp_v0.20.1/ /nfs/home/software/packages/fastp_v0.20.1
       /nfs/home/software/packages/FastQC_v0.11.8/ /nfs/home/software/packages/FastQC_v0.11.8
       /home/user/BRC1-ONC1-0834-S-A2_S7_L001_R1_001.fastq.gz /data/UMPSING_BRC1/rawdata/
@@ -22,7 +22,7 @@
       mkdir -p /data/UMPSING_BRC1/analysis_BRC1_250x/QC/rawdata
       chmod -R 777 /data/UMPSING_BRC1/
   
-   %test
+  ** %test**
       grep -q NAME=\"Ubuntu\" /etc/os-release
       if [ $? -eq 0 ]; then
           echo "Container base is Ubuntu as expected."
@@ -30,11 +30,11 @@
           echo "Container base is not Ubuntu."
       fi
   
-   %runscript
+  ** %runscript**
       exec "$@"
   
-   %labels
+   **%labels**
       Version v0.0.1
  
-   %help
+   **%help**
       
