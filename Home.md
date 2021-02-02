@@ -1,1 +1,1 @@
-Welcome to the singularity-fastp wiki!
+Welcome to the Singularity-fastp wiki!
