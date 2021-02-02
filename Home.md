@@ -1,1 +1,18 @@
-Welcome to the singularity-fastp wiki!
+The Singularity file has been created with the following contents:
+
+    Bootstrap: docker
+    From: ubuntu:18.04
+    %setup
+    
+    %files
+      /nfs/home/software/packages/fastp_v0.20.1/ /nfs/home/software/packages/fastp_v0.20.1
+      /nfs/home/software/packages/FastQC_v0.11.8/ /nfs/home/software/packages/FastQC_v0.11.8
+      /home/user/BRC1-ONC1-0834-S-A2_S7_L001_R1_001.fastq.gz /data/UMPSING_BRC1/rawdata/
+      /home/user/BRC1-ONC1-0834-S-A2_S7_L001_R2_001.fastq.gz /data/UMPSING_BRC1/rawdata/
+      /nfs/home/panel_designs/BRC1/capture.bed /nfs/home/panel_designs/BRC1/
+      /nfs/home/databases/adapters/adapters.fa /nfs/home/databases/adapters/
+      /media/scratch3/docker/docker-fastp/inc_pipe.conf /data/UMPSING_BRC1/scripts/
+      /media/scratch3/docker/docker-fastp/inc_pipe_singularity.sh /data/UMPSING_BRC1/scripts/    
+      /nfs/home/software/packages/bedtoolsv2.28.0-33/bin/bedtools /nfs/home/software/packages/bedtoolsv2.28.0-33/bin/
+      /nfs/home/databases/GATK/small_exac_common_3.hg38.vcf.gz /nfs/home/databases/GATK/small_exac_common_3.hg38.vcf.gz
+      /home/user/UMPSING_BRC1/analysis_BRC1_250x/QC/rawdata/ /data/UMPSING_BRC1/analysis_BRC1_250x/QC/rawdata/
